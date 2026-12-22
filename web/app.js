@@ -326,7 +326,13 @@ $('keys').onchange = e => {
   ks.forEach(k => key(k, true)); ks.reverse().forEach(k => key(k, false));
 };
 $('view').onchange = releaseAll;
-$('logout').onclick = async () => { await post('/api/logout').catch(() => {}); showLogin(); };
+// Only show the sign-in page once the PC has really ended the session.
+$('logout').onclick = async () => {
+  const r = await post('/api/logout').catch(() => null);
+  if (r?.ok) return showLogin();
+  const msg = $('status').textContent = t('web.sign_out_failed');
+  setTimeout(() => { if ($('status').textContent === msg) $('status').textContent = ''; }, 6000);
+};
 for (const id of ['quality', 'fps', 'cmd']) {
   const el = $(id), chk = el.type === 'checkbox', saved = localStorage.getItem(id);
   if (chk) el.checked = saved === null ? isMac : saved === '1'; else if ([...el.options].some(o => o.value === saved)) el.value = saved;

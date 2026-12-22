@@ -35,6 +35,7 @@
   "web.shortcut": "Shortcut…",
   "web.task_manager": "Task Manager",
   "web.sign_out": "Sign out",
+  "web.sign_out_failed": "Could not sign out. You are still signed in. Reload the page and try again.",
   "web.stats": "{0} fps, {1} Mbit/s, buffer {2} ms",
   "app.checking": "Checking…",
   "app.running": "Running",

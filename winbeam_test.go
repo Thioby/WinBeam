@@ -423,3 +423,20 @@ func TestLockScreen(t *testing.T) {
 		t.Error("served a file that is not a picture")
 	}
 }
+
+func TestLogoutEndsSession(t *testing.T) {
+	s := testServer(t)
+	h := s.routes()
+	const ok = "https://pc:8080"
+	ck := req(h, "POST", "/api/login", `{"password":"good-password-1"}`, ok, "").Result().Cookies()[0].Value
+	if req(h, "GET", "/api/me", "", "", ck).Code != 200 {
+		t.Fatal("not signed in")
+	}
+	if w := req(h, "POST", "/api/logout", "{}", ok, ck); w.Code != 200 {
+		t.Error("sign-out failed", w.Code)
+	}
+	// The old cookie must be useless, even if a browser kept it.
+	if req(h, "GET", "/api/me", "", "", ck).Code != 401 {
+		t.Error("the session survived signing out")
+	}
+}
