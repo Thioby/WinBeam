@@ -1,0 +1,135 @@
+<Window x:Class="WinBeam.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:WinBeam"
+        Title="WinBeam" Icon="winbeam.ico" SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize">
+  <Window.Resources>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="Opacity" Value="0.72"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="12.5"/>
+    </Style>
+    <Style x:Key="RowLabel" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+  </Window.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Orientation="Horizontal">
+      <StackPanel x:Name="Controls" Width="496" Margin="24,18,24,20">
+
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Ellipse x:Name="Lamp" Width="12" Height="12" Fill="Gray" Margin="0,2,10,0" VerticalAlignment="Center"/>
+              <TextBlock x:Name="StateText" Text="{l:T app.checking}" FontSize="22" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+            <TextBlock x:Name="StateNote" Style="{StaticResource Note}" Margin="22,4,12,0" MinHeight="34"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+            <Button x:Name="InstallButton" Content="{l:T app.install}" MinWidth="84" Visibility="Collapsed" Click="Install_Click"/>
+            <Button x:Name="StartButton" Content="{l:T app.start}" MinWidth="84" Click="Start_Click"/>
+            <Button x:Name="StopButton" Content="{l:T app.stop}" MinWidth="84" Margin="8,0,0,0" Click="Stop_Click"/>
+          </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,12,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="Address" IsReadOnly="True" FontFamily="Consolas" VerticalContentAlignment="Center" AutomationProperties.Name="{l:T app.address}"/>
+          <Button x:Name="CopyButton" Grid.Column="1" Content="{l:T app.copy}" Margin="8,0,0,0" MinWidth="84" Click="Copy_Click"/>
+        </Grid>
+        <CheckBox x:Name="Autostart" Content="{l:T app.autostart}" Margin="0,10,0,0" Click="Autostart_Click"/>
+        <Button x:Name="TrustButton" Content="{l:T app.trust}" Margin="0,8,0,0" Visibility="Collapsed" Click="Trust_Click"/>
+
+        <Separator Margin="0,18"/>
+        <TextBlock Text="{l:T login.title}" Style="{StaticResource Heading}"/>
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="LoginWindows" GroupName="login" Content="{l:T login.windows}" Tag="windows" Margin="0,0,20,0" Click="Login_Click"/>
+          <RadioButton x:Name="LoginPassword" GroupName="login" Content="{l:T login.password}" Tag="password" Margin="0,0,20,0" Click="Login_Click"/>
+          <RadioButton x:Name="LoginBoth" GroupName="login" Content="{l:T login.both}" Tag="both" Click="Login_Click"/>
+        </StackPanel>
+
+        <StackPanel x:Name="PasswordPanel" Margin="0,12,0,0">
+          <TextBlock Text="{l:T login.new_password}" Margin="0,0,0,4"/>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="NewPassword" FontFamily="Consolas" VerticalContentAlignment="Center" AutomationProperties.Name="{l:T login.new_password}" TextChanged="NewPassword_Changed"/>
+            <Button x:Name="GenerateButton" Grid.Column="1" Content="{l:T login.generate}" Margin="8,0,0,0" Click="Generate_Click"/>
+            <Button x:Name="SetPasswordButton" Grid.Column="2" Content="{l:T login.set_password}" Margin="8,0,0,0" IsEnabled="False" Click="SetPassword_Click"/>
+          </Grid>
+          <TextBlock Text="{l:T login.password_hint}" Style="{StaticResource Note}" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <StackPanel x:Name="WindowsPanel" Margin="0,12,0,0">
+          <TextBlock x:Name="CheckLabel" Margin="0,0,0,4"/>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <PasswordBox x:Name="WindowsPassword" VerticalContentAlignment="Center" AutomationProperties.LabeledBy="{Binding ElementName=CheckLabel}"/>
+            <Button x:Name="CheckButton" Grid.Column="1" Content="{l:T login.check}" Margin="8,0,0,0" MinWidth="84" Click="Check_Click"/>
+          </Grid>
+          <TextBlock Text="{l:T login.check_hint}" Style="{StaticResource Note}" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <Separator Margin="0,18"/>
+        <TextBlock Text="{l:T perf.title}" Style="{StaticResource Heading}"/>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="120"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+          <TextBlock Text="{l:T perf.profile}" Style="{StaticResource RowLabel}" Margin="0,0,16,0"/>
+          <ComboBox x:Name="Profile" Grid.Column="1" SelectionChanged="Profile_Changed" AutomationProperties.Name="{l:T perf.profile}">
+            <ComboBoxItem Content="{l:T perf.profile.best}" Tag="60;40;0"/>
+            <ComboBoxItem Content="{l:T perf.profile.balanced}" Tag="60;12;0"/>
+            <ComboBoxItem Content="{l:T perf.profile.saver}" Tag="30;4;720"/>
+            <ComboBoxItem Content="{l:T perf.profile.custom}" Tag=""/>
+          </ComboBox>
+          <TextBlock Grid.Row="1" Text="{l:T perf.fps}" Style="{StaticResource RowLabel}" Margin="0,8,16,0"/>
+          <ComboBox x:Name="Fps" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" SelectionChanged="Performance_Changed" AutomationProperties.Name="{l:T perf.fps}">
+            <ComboBoxItem Content="{l:T perf.fps.value, Arg=60}" Tag="60"/>
+            <ComboBoxItem Content="{l:T perf.fps.value, Arg=30}" Tag="30"/>
+          </ComboBox>
+          <TextBlock Grid.Row="2" Text="{l:T perf.resolution}" Style="{StaticResource RowLabel}" Margin="0,8,16,0"/>
+          <ComboBox x:Name="Resolution" Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" SelectionChanged="Performance_Changed" AutomationProperties.Name="{l:T perf.resolution}">
+            <ComboBoxItem Content="{l:T perf.resolution.full}" Tag="0"/>
+            <ComboBoxItem Content="1440p" Tag="1440"/>
+            <ComboBoxItem Content="1080p" Tag="1080"/>
+            <ComboBoxItem Content="900p" Tag="900"/>
+            <ComboBoxItem Content="720p" Tag="720"/>
+          </ComboBox>
+          <TextBlock Grid.Row="3" Text="{l:T perf.bitrate}" Style="{StaticResource RowLabel}" Margin="0,8,16,0"/>
+          <ComboBox x:Name="Mbps" Grid.Row="3" Grid.Column="1" Margin="0,8,0,0" SelectionChanged="Performance_Changed" AutomationProperties.Name="{l:T perf.bitrate}">
+            <ComboBoxItem Content="{l:T perf.bitrate.value, Arg=40}" Tag="40"/>
+            <ComboBoxItem Content="{l:T perf.bitrate.value, Arg=20}" Tag="20"/>
+            <ComboBoxItem Content="{l:T perf.bitrate.value, Arg=12}" Tag="12"/>
+            <ComboBoxItem Content="{l:T perf.bitrate.value, Arg=8}" Tag="8"/>
+            <ComboBoxItem Content="{l:T perf.bitrate.value, Arg=4}" Tag="4"/>
+          </ComboBox>
+          <TextBlock Grid.Row="4" Text="{l:T perf.encoder}" Style="{StaticResource RowLabel}" Margin="0,8,16,0"/>
+          <ComboBox x:Name="Encoder" Grid.Row="4" Grid.Column="1" Margin="0,8,0,0" SelectionChanged="Performance_Changed" AutomationProperties.Name="{l:T perf.encoder}">
+            <ComboBoxItem Content="{l:T perf.encoder.auto}" Tag="auto"/>
+            <ComboBoxItem Content="NVIDIA NVENC" Tag="nvidia"/>
+            <ComboBoxItem Content="Intel Quick Sync" Tag="intel"/>
+            <ComboBoxItem Content="{l:T perf.encoder.cpu}" Tag="cpu"/>
+          </ComboBox>
+        </Grid>
+        <TextBlock Text="{l:T perf.hint}" Style="{StaticResource Note}" Margin="0,8,0,0"/>
+
+        <TextBlock x:Name="Message" Margin="0,14,0,0" MinHeight="20" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Assertive"/>
+      </StackPanel>
+
+      <StackPanel Width="400" Margin="8,22,24,20">
+        <DockPanel Margin="0,0,0,10">
+          <TextBlock DockPanel.Dock="Right" Text="{l:T chart.range}" Style="{StaticResource Note}" VerticalAlignment="Bottom"/>
+          <TextBlock Text="{l:T chart.title}" FontSize="16" FontWeight="SemiBold"/>
+        </DockPanel>
+        <l:Chart x:Name="CpuChart" Title="{l:T chart.cpu}" Unit="%" FixedScale="100"/>
+        <l:Chart x:Name="GpuChart" Title="{l:T chart.gpu}" Unit="%" FixedScale="100" Margin="0,16,0,0"/>
+        <l:Chart x:Name="NetworkChart" Title="{l:T chart.network}" Unit="{l:T unit.mbps}" SmallestScale="5" Margin="0,16,0,0"/>
+        <l:Chart x:Name="PingChart" Title="{l:T chart.ping}" Unit=" ms" SmallestScale="10" Margin="0,16,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+          <TextBlock Text="{l:T language.label}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <ComboBox x:Name="LanguageList" MinWidth="170" SelectionChanged="Language_Changed" AutomationProperties.Name="{l:T language.label}"/>
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

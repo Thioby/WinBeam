@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WinBeam</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<section id="login" hidden>
+  <img id="wall" alt="">
+  <button id="lock" type="button">
+    <span id="clock"></span>
+    <span id="date"></span>
+    <span class="sr" data-i18n="web.sign_in"></span>
+  </button>
+  <form id="form" hidden>
+    <div id="avatar">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8"/><path d="M9 41c1-9 7-13 15-13s14 4 15 13"/></svg>
+      <img id="picture" alt="" hidden>
+    </div>
+    <h1 id="who"></h1>
+    <input id="user" data-i18n-label="web.user" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div id="pwBox">
+      <input id="pw" type="password" data-i18n-label="web.password" autocomplete="current-password" aria-describedby="err hint" required>
+      <button id="go" data-i18n-label="web.connect"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></button>
+    </div>
+    <p id="err" role="alert"></p>
+    <p id="hint"></p>
+    <fieldset id="options">
+      <legend data-i18n="web.options"></legend>
+      <button type="button" value="windows" data-i18n="web.option.windows"></button>
+      <button type="button" value="password" data-i18n="web.option.password"></button>
+    </fieldset>
+  </form>
+  <footer>
+    <button id="other" type="button" data-i18n="web.other_user" hidden></button>
+    <label class="lang"><span class="sr" data-i18n="language.label"></span><select class="language"></select></label>
+  </footer>
+</section>
+<main id="stage" hidden>
+  <video id="v" autoplay playsinline muted></video>
+  <audio id="a" autoplay></audio>
+  <div id="status" role="status"></div>
+</main>
+<nav id="bar" hidden>
+  <button id="tab" aria-expanded="false" aria-controls="menu" data-i18n="web.menu"></button>
+  <div id="menu" hidden>
+    <button id="full" data-i18n="web.fullscreen"></button>
+    <button id="sound" data-i18n="web.mute"></button>
+    <label><span data-i18n="web.quality"></span>
+      <select id="quality">
+        <option value="auto" data-i18n="web.quality.auto"></option><option value="high" data-i18n="web.quality.high"></option>
+        <option value="medium" data-i18n="web.quality.medium"></option><option value="low" data-i18n="web.quality.low"></option>
+      </select></label>
+    <label><span data-i18n="web.fps"></span>
+      <select id="fps"><option>60</option><option>30</option></select></label>
+    <label id="cmdLabel"><input id="cmd" type="checkbox"> <span data-i18n="web.cmd"></span></label>
+    <label><input id="view" type="checkbox"> <span data-i18n="web.view_only"></span></label>
+    <label><span data-i18n="web.send"></span>
+      <select id="keys">
+        <option value="" data-i18n="web.shortcut"></option>
+        <option value="MetaLeft">Win</option>
+        <option value="AltLeft Tab">Alt+Tab</option>
+        <option value="MetaLeft KeyD">Win+D</option>
+        <option value="ControlLeft KeyW">Ctrl+W</option>
+        <option value="AltLeft F4">Alt+F4</option>
+        <option value="ControlLeft ShiftLeft Escape" data-i18n="web.task_manager"></option>
+        <option value="Escape">Esc</option>
+      </select></label>
+    <label><span data-i18n="language.label"></span> <select class="language"></select></label>
+    <span id="stats"></span>
+    <button id="logout" data-i18n="web.sign_out"></button>
+  </div>
+</nav>
+</body>
+</html>
