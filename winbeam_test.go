@@ -408,6 +408,9 @@ func TestSamePC(t *testing.T) {
 }
 
 func TestLockScreen(t *testing.T) {
+	if !fileExists(filepath.Join(os.Getenv("SystemRoot"), `Web\Screen\img100.jpg`)) {
+		t.Skip("this Windows has no lock screen pictures")
+	}
 	h := testServer(t).routes()
 	w := req(h, "GET", "/api/lockscreen", "", "", "")
 	if w.Code != 200 || !strings.HasPrefix(w.Header().Get("Content-Type"), "image/") || w.Body.Len() < 1000 {

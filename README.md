@@ -40,9 +40,21 @@ Open `http://<your-pc>:8080` on a Mac, tablet or another PC, sign in, and you ar
 
 ## Install
 
-There are no ready-made downloads yet, so build it once. You need:
+You need Windows 10 or 11, 64-bit. Everything else is in the download.
 
-- Windows 10 or 11, 64-bit
+1. Get the ZIP file from the [latest release](https://github.com/Thioby/WinBeam/releases/latest) and unpack all of it.
+2. Run `WinBeam.exe`. Windows may warn that the publisher is unknown, because the program is not
+   signed: choose **More info**, then **Run anyway**.
+3. Press **Install** and save the password it shows.
+
+Releases are [built by GitHub](.github/workflows/release.yml) from the code in this repository.
+You can compare the download with the published SHA-256.
+
+<details>
+<summary><b>Build it yourself</b></summary>
+
+You need:
+
 - [Go](https://go.dev/dl/) 1.27.5 or newer
 - [.NET SDK](https://dotnet.microsoft.com/download) 9 or newer
 
@@ -54,7 +66,9 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
 The script also downloads [FFmpeg](https://ffmpeg.org) (about 160 MB unpacked) and checks it
-against a pinned SHA-256. In the window, press **Install** and save the password it shows.
+against a pinned SHA-256.
+
+</details>
 
 ## Connect
 
@@ -150,8 +164,8 @@ cd "C:\Program Files\WinBeam"
 '{"fps":30,"mbps":8}' | .\winbeamctl.exe set
 ```
 
-To update, build again and run `.\dist\winbeamctl.exe install`; settings and password stay.
-To remove everything, run `.\dist\winbeamctl.exe uninstall`.
+To update, unpack the new release and run its `winbeamctl.exe install`; settings and password stay.
+To remove everything, run `winbeamctl.exe uninstall` from the unpacked folder, not from Program Files.
 Logs are in `C:\ProgramData\WinBeam`.
 
 ## Limits
@@ -173,11 +187,12 @@ The window and the web page both pick up the new file. No code changes needed.
 ## Development
 
 ```text
-build.ps1 -Test      run the tests, then build into dist\
-*.go                 service, agent and command line
-web\                 the page shown in the browser
-app\                 the settings window
-locales\             texts, shared by both
+build.ps1 -Test            run the tests, then build into dist\
+build.ps1 -Package 1.2.3   also make the release ZIP; pushing a tag like v1.2.3 publishes it
+*.go                       service, agent and command line
+web\                       the page shown in the browser
+app\                       the settings window
+locales\                   texts, shared by both
 ```
 
 The end-to-end test streams from an installed service and moves the mouse:

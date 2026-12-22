@@ -222,6 +222,13 @@ func install() error {
 		if err := copyFile(gui, filepath.Join(programDir(), guiName)); err != nil {
 			return err
 		}
+		// The release build of the window brings a few .NET libraries along.
+		libs, _ := filepath.Glob(filepath.Join(filepath.Dir(exe), "*_cor3.dll"))
+		for _, l := range libs {
+			if err := copyFile(l, filepath.Join(programDir(), filepath.Base(l))); err != nil {
+				return err
+			}
+		}
 		if err := shortcut(filepath.Join(programDir(), guiName)); err != nil {
 			return err
 		}
