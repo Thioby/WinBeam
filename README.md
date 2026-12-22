@@ -70,6 +70,18 @@ devices on your local network, allow it.
 <img src="docs/sign-in.png" width="405" alt="The sign-in page with picture, name and password box, like in Windows">
 </div>
 
+### The menu
+
+While you watch, a small, faint **Menu** tab sits at the top centre of the picture. Click it for:
+
+- full screen and sound on or off
+- picture quality and frame rate
+- **View only**, so that you cannot click anything by accident
+- shortcuts the browser would otherwise catch, such as Alt+Tab or the Windows key
+- the language, live connection numbers, and **Sign out**
+
+Keyboard shortcuts go to the PC, including the one for reloading. To reload the page, use the browser's own button.
+
 <details>
 <summary><b>Keyboard notes for Mac</b></summary>
 
